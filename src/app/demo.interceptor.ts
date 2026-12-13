@@ -6,7 +6,7 @@ type RecordItem = {[key:string]:any};
 const now = new Date();
 const date = (days:number) => new Date(now.getTime()-days*86400000).toISOString();
 const smtp:RecordItem[] = [{id:1,name:'Marketing SMTP',host:'smtp.example.com',port:587,username:'demo@example.com',fromAddress:'hello@example.com',fromName:'MailForge Demo',useSsl:true,isActive:true}];
-const templates:RecordItem[] = [{id:1,name:'Welcome Email',subject:'Welcome to {{empresa}}',htmlBody:'<h1>Hello {{nombre}}</h1><p>Thanks for joining us.</p>',to:'client@example.com',cc:'',bcc:'',isActive:true}];
+const templates:RecordItem[] = [{id:1,name:'Welcome Email',subject:'Welcome to {{company}}',htmlBody:'<h1>Hello {{name}}</h1><p>Thanks for joining us.</p>',to:'client@example.com',cc:'',bcc:'',isActive:true}];
 const jobs:RecordItem[] = Array.from({length:35},(_,i)=>({id:`00000000-0000-4000-8000-${String(i+1).padStart(12,'0')}`,to:`client${i+1}@example.com`,cc:'',bcc:'',subject:['Welcome to MailForge','Monthly campaign','Account notification','Product update'][i%4],status:i%9===0?'Failed':i%7===0?'Queued':'Sent',attempts:i%9===0?3:1,createdUtc:date(i%30),sentUtc:i%9===0?null:date(i%30),error:i%9===0?'Simulated SMTP timeout':null}));
 const batches:RecordItem[]=[{id:'10000000-0000-4000-8000-000000000001',createdUtc:date(1),count:5,results:[{address:'hello@example.com',status:'Unknown',reason:'Mailbox cannot be confirmed in demo'},{address:'sales@example.com',status:'Unknown',reason:'DNS lookup simulated'},{address:'not-an-email',status:'Invalid',reason:'Invalid format'},{address:'hello@example.com',status:'Duplicate',reason:'Duplicate in batch'},{address:'team@example.com',status:'Unknown',reason:'DNS lookup simulated'}]}];
 const keys:RecordItem[]=[{id:1,name:'Demo Workspace',enabled:true,users:2,createdUtc:date(20)}];
@@ -16,7 +16,7 @@ const success=(body:any)=>of(new HttpResponse({status:200,body}));
 const failure=(status:number,error:string)=>throwError(()=>new HttpErrorResponse({status,error:{error},statusText:error}));
 const randomId=()=>`00000000-0000-4000-8000-${String(++nextId).padStart(12,'0')}`;
 export const demoInterceptor:HttpInterceptorFn=(req)=>{
- const url=new URL(req.url,'https://demo.invalid');const p=url.pathname;const method=req.method;const body = (req.body ?? {}) as Record<string, any>;
+ const url=new URL(req.url,'https://demo.invalid');const p=url.pathname;const method=req.method;const body=(req.body??{}) as Record<string,any>;
  if(!p.startsWith('/api/'))return failure(404,'Demo offline: external requests disabled');
  if(p==='/api/auth/csrf')return success({token:'demo-token'});
  if(p==='/api/auth/me')return signedIn?success({username:'demo'}):failure(401,'Not signed in');
