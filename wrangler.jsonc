@@ -2,7 +2,7 @@
   "name": "mailforge-demo",
   "compatibility_date": "2026-12-13",
   "assets": {
-    "directory": "./dist/mailforge-web",
+    "directory": "./dist/mailforge-web/browser",
     "not_found_handling": "single-page-application"
   }
 }
