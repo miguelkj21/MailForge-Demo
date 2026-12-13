@@ -16,7 +16,7 @@ const success=(body:any)=>of(new HttpResponse({status:200,body}));
 const failure=(status:number,error:string)=>throwError(()=>new HttpErrorResponse({status,error:{error},statusText:error}));
 const randomId=()=>`00000000-0000-4000-8000-${String(++nextId).padStart(12,'0')}`;
 export const demoInterceptor:HttpInterceptorFn=(req)=>{
- const url=new URL(req.url,'https://demo.invalid');const p=url.pathname;const method=req.method;const body=req.body||{};
+ const url=new URL(req.url,'https://demo.invalid');const p=url.pathname;const method=req.method;const body = (req.body ?? {}) as Record<string, any>;
  if(!p.startsWith('/api/'))return failure(404,'Demo offline: external requests disabled');
  if(p==='/api/auth/csrf')return success({token:'demo-token'});
  if(p==='/api/auth/me')return signedIn?success({username:'demo'}):failure(401,'Not signed in');
